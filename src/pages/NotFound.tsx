@@ -16,7 +16,7 @@ const NotFound: Component = () => {
   if (target) window.location.replace(target);
 
   return (
-    <div class="page notfound">
+    <div class="container page notfound">
       <Show
         when={!target}
         fallback={<p class="notfound-msg">Redirecting&hellip;</p>}
@@ -25,7 +25,7 @@ const NotFound: Component = () => {
         <p class="notfound-msg">
           <code>{location.pathname}</code> doesn't exist. It may have moved.
         </p>
-        <A href="/">&larr; Back home</A>
+        <A href="/">&larr; Back to brain</A>
       </Show>
     </div>
   );

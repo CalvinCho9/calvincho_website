@@ -1,38 +1,35 @@
-import { Component, JSX } from "solid-js";
-import { A, useLocation } from "@solidjs/router";
+import { Component, JSX, Show } from "solid-js";
+import { A } from "@solidjs/router";
+import { wash } from "./zoom";
 
-const App: Component<{ children?: JSX.Element }> = (props) => {
-  const location = useLocation();
+const App: Component<{ children?: JSX.Element }> = (props) => (
+  <div class="site">
+    <header class="site-header">
+      <A href="/" class="brand" end>Calvin's brain</A>
+      <nav class="site-nav" aria-label="Main">
+        <A href="/about">About</A>
+        <A href="/cv">CV</A>
+      </nav>
+    </header>
 
-  const isActive = (path: string) =>
-    path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+    <main class="main">{props.children}</main>
 
-  return (
-    <div class="site">
-      <header class="site-header">
-        <div class="container header-inner">
-          <A href="/" class="brand">Calvin Cho</A>
-          <nav class="site-nav">
-            <A href="/" class="nav-link" classList={{ active: isActive("/") }}>Home</A>
-            <A href="/cv" class="nav-link" classList={{ active: isActive("/cv") }}>CV</A>
-          </nav>
-        </div>
-      </header>
+    <footer class="site-footer">
+      <a href="https://github.com/CalvinCho9" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/calvinhlcho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:calvincho23@gmail.com">Email</a>
+    </footer>
 
-      <main class="container main">{props.children}</main>
-
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <span class="footer-note">© {new Date().getFullYear()} Calvin Cho</span>
-          <div class="footer-links">
-            <a href="https://github.com/CalvinCho9" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/calvinhlcho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:calvincho23@gmail.com">Email</a>
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
-};
+    <Show when={wash()}>
+      {(w) => (
+        <div
+          class="wash"
+          classList={{ leaving: w().leaving }}
+          style={{ background: w().color, "--x": `${w().x}px`, "--y": `${w().y}px` }}
+        />
+      )}
+    </Show>
+  </div>
+);
 
 export default App;

@@ -2,12 +2,13 @@ import { Component, onMount } from "solid-js";
 
 const CV: Component = () => {
   onMount(() => {
+    document.title = "CV · Calvin Cho";
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
   });
 
   return (
-    <div class="page cv-page">
+    <div class="container page cv-page">
 
       {/* ── Header ── */}
       <div class="cv-header">
